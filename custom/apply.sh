@@ -1724,5 +1724,41 @@ patch_file(
     ],
 )
 
+patch_file(
+    "TMessagesProj/src/main/java/com/radolyn/ayugram/database/AyuData.java",
+    [
+        (
+            'import XSpyNames',
+            "once",
+            'package com.radolyn.ayugram.database;\n',
+            'package com.radolyn.ayugram.database;\n\nimport tw.nekomimi.nekogram.xmods.XSpyNames;\n',
+        ),
+        (
+            'spy names: add to backup',
+            "once",
+            'addFileToZip(zipOutputStream, getShmFile(dbFile));\n',
+            'addFileToZip(zipOutputStream, getShmFile(dbFile));\n                XSpyNames.write(zipOutputStream);\n',
+        ),
+    ],
+)
+
+patch_file(
+    "TMessagesProj/src/main/java/tw/nekomimi/nekogram/settings/NekoAyuSpySettingsActivity.java",
+    [
+        (
+            'import XSpyNames',
+            "once",
+            'package tw.nekomimi.nekogram.settings;\n',
+            'package tw.nekomimi.nekogram.settings;\n\nimport tw.nekomimi.nekogram.xmods.XSpyNames;\n',
+        ),
+        (
+            'spy names: collect before export',
+            "once",
+            '                    AyuData.exportDatabase(outputStream);\n',
+            '                    XSpyNames.prepare();\n                    AyuData.exportDatabase(outputStream);\n',
+        ),
+    ],
+)
+
 print("[NXF-Extended] All NXF-Extended source patches applied cleanly.")
 PYEOF
